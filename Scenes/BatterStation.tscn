@@ -1,0 +1,386 @@
+[gd_scene format=3 uid="uid://dlbjhoc1grk84"]
+
+[ext_resource type="Script" uid="uid://d0b8em0ky7mq1" path="res://Scripts/batter_station.gd" id="1_q8ycc"]
+[ext_resource type="Texture2D" uid="uid://d8qlbnidc0vp" path="res://Assets/Background/Kitchen.png" id="2_f7cho"]
+[ext_resource type="Texture2D" uid="uid://b6kmvsd5hac1" path="res://Assets/UI/Continue.png" id="3_abn2u"]
+[ext_resource type="Texture2D" uid="uid://cxksy75y7pqod" path="res://Assets/Ingredients/flour.png" id="3_ev7bb"]
+[ext_resource type="FontFile" uid="uid://c8rsltmj7jdq0" path="res://Fonts/puimek.ttf" id="3_qn5nm"]
+[ext_resource type="Texture2D" uid="uid://rdty5lpaljlc" path="res://Assets/Ingredients/milk.png" id="4_1o711"]
+[ext_resource type="Texture2D" uid="uid://clwc76m1oc6ce" path="res://Assets/Ingredients/egg.png" id="5_idquc"]
+[ext_resource type="Texture2D" uid="uid://pa0dyy277xsa" path="res://Assets/Ingredients/sugar.png" id="6_jyuev"]
+[ext_resource type="Texture2D" uid="uid://b0jc67jkbamdq" path="res://Assets/Cutlery/Bowl.png" id="7_idquc"]
+[ext_resource type="Texture2D" uid="uid://bmcueyw43qmt7" path="res://Assets/Ingredients/eflour.png" id="8_jyuev"]
+[ext_resource type="Texture2D" uid="uid://dbtva6po4xojd" path="res://Assets/Ingredients/emilk.png" id="9_umpd8"]
+[ext_resource type="Texture2D" uid="uid://bbcndehdpfveb" path="res://Assets/Ingredients/eegg.png" id="10_tltkg"]
+[ext_resource type="Texture2D" uid="uid://djjeug82vcnyu" path="res://Assets/Ingredients/esugar.png" id="11_oeaum"]
+[ext_resource type="Texture2D" uid="uid://t6qdoem2k4cp" path="res://Assets/Ingredients/Batter.png" id="12_tltkg"]
+[ext_resource type="Texture2D" uid="uid://cmamir2tbvboe" path="res://Assets/Cutlery/Whisk.png" id="14_abn2u"]
+[ext_resource type="Texture2D" uid="uid://q8yyi112np4i" path="res://Assets/UI/WLabelLeftLong.png" id="16_hd8fv"]
+[ext_resource type="Texture2D" uid="uid://dgfo21sx687d1" path="res://Assets/UI/Pointer.png" id="17_hd8fv"]
+
+[sub_resource type="Shader" id="Shader_hd8fv"]
+code = "shader_type canvas_item;
+
+uniform vec2 ingredient_position = vec2(550.0, 265.0);
+uniform vec2 ingredient_size = vec2(140.0, 140.0);
+
+// The bowl's inner opening, in the same coordinates
+uniform vec2 opening_center = vec2(619.0, 315.0);
+uniform vec2 opening_radius = vec2(92.0, 38.0);
+
+uniform float softness = 14.0;
+uniform vec3 shadow_tint : source_color = vec3(0.92, 0.86, 0.76);
+
+void fragment() {
+    vec2 p = ingredient_position + UV * ingredient_size;
+    float dx = (p.x - opening_center.x) / opening_radius.x;
+
+    // Height of the front rim at this x
+    float rim_y = opening_center.y + opening_radius.y * sqrt(max(1.0 - dx * dx, 0.0));
+
+    // Fade out as the flour approaches the front rim
+    float alpha = 1.0 - smoothstep(rim_y - softness, rim_y, p.y);
+    alpha *= step(abs(dx), 1.0);
+
+    // Slightly darken the base so it sits in the bowl
+    float shade = smoothstep(rim_y - softness * 2.5, rim_y, p.y);
+    COLOR.rgb *= mix(vec3(1.0), shadow_tint, shade);
+    COLOR.a *= alpha;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d6ylg"]
+shader = SubResource("Shader_hd8fv")
+shader_parameter/ingredient_position = Vector2(526, 291)
+shader_parameter/ingredient_size = Vector2(187, 88)
+shader_parameter/opening_center = Vector2(619, 322)
+shader_parameter/opening_radius = Vector2(92, 38)
+shader_parameter/softness = 4.0
+shader_parameter/shadow_tint = Color(1, 1, 1, 1)
+
+[sub_resource type="Shader" id="Shader_gsiyd"]
+code = "shader_type canvas_item;
+
+uniform vec2 ingredient_position = vec2(550.0, 265.0);
+uniform vec2 ingredient_size = vec2(140.0, 140.0);
+
+// The bowl's inner opening, in the same coordinates
+uniform vec2 opening_center = vec2(619.0, 315.0);
+uniform vec2 opening_radius = vec2(92.0, 38.0);
+
+uniform float softness = 14.0;
+uniform vec3 shadow_tint : source_color = vec3(0.92, 0.86, 0.76);
+
+void fragment() {
+    vec2 p = ingredient_position + UV * ingredient_size;
+    float dx = (p.x - opening_center.x) / opening_radius.x;
+
+    // Height of the front rim at this x
+    float rim_y = opening_center.y + opening_radius.y * sqrt(max(1.0 - dx * dx, 0.0));
+
+    // Fade out as the flour approaches the front rim
+    float alpha = 1.0 - smoothstep(rim_y - softness, rim_y, p.y);
+    alpha *= step(abs(dx), 1.0);
+
+    // Slightly darken the base so it sits in the bowl
+    float shade = smoothstep(rim_y - softness * 2.5, rim_y, p.y);
+    COLOR.rgb *= mix(vec3(1.0), shadow_tint, shade);
+    COLOR.a *= alpha;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_umpd8"]
+shader = SubResource("Shader_gsiyd")
+shader_parameter/ingredient_position = Vector2(539, 315)
+shader_parameter/ingredient_size = Vector2(160, 55)
+shader_parameter/opening_center = Vector2(619, 322)
+shader_parameter/opening_radius = Vector2(92, 38)
+shader_parameter/softness = 6.0
+shader_parameter/shadow_tint = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tltkg"]
+shader = SubResource("Shader_gsiyd")
+shader_parameter/ingredient_position = Vector2(550, 277)
+shader_parameter/ingredient_size = Vector2(120, 140)
+shader_parameter/opening_center = Vector2(619, 332)
+shader_parameter/opening_radius = Vector2(92, 38)
+shader_parameter/softness = 14.0
+shader_parameter/shadow_tint = Color(0.92, 0.86, 0.76, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oeaum"]
+shader = SubResource("Shader_gsiyd")
+shader_parameter/ingredient_position = Vector2(570, 286)
+shader_parameter/ingredient_size = Vector2(100, 120)
+shader_parameter/opening_center = Vector2(619, 321)
+shader_parameter/opening_radius = Vector2(92, 38)
+shader_parameter/softness = 14.0
+shader_parameter/shadow_tint = Color(0.92, 0.86, 0.76, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qn5nm"]
+shader = SubResource("Shader_gsiyd")
+shader_parameter/ingredient_position = Vector2(600, 200)
+shader_parameter/ingredient_size = Vector2(120, 200)
+shader_parameter/opening_center = Vector2(630, 330)
+shader_parameter/opening_radius = Vector2(92, 38)
+shader_parameter/softness = 4.0
+shader_parameter/shadow_tint = Color(1, 1, 1, 1)
+
+[node name="BatterStation" type="Control" unique_id=287034418]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q8ycc")
+
+[node name="KitchenBackground" type="TextureRect" parent="." unique_id=711909557]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_f7cho")
+expand_mode = 1
+
+[node name="Heading" type="Label" parent="." unique_id=1508203353]
+layout_mode = 0
+offset_left = 530.0
+offset_top = -6.0
+offset_right = 780.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("3_qn5nm")
+theme_override_font_sizes/font_size = 23
+text = "PREPARE YOUR BATTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FlourButton" type="Button" parent="." unique_id=1076132736]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 900.0
+offset_top = 220.0
+offset_right = 1040.0
+offset_bottom = 380.0
+
+[node name="MilkButton" type="Button" parent="." unique_id=1890651334]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 750.0
+offset_top = 290.0
+offset_right = 890.0
+offset_bottom = 450.0
+
+[node name="EggButton" type="Button" parent="." unique_id=1456974313]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 250.0
+offset_top = 330.0
+offset_right = 410.0
+offset_bottom = 450.0
+
+[node name="SugarButton" type="Button" parent="." unique_id=403412092]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 400.0
+offset_top = 240.0
+offset_right = 500.0
+offset_bottom = 360.0
+
+[node name="StatusLabel" type="Label" parent="." unique_id=952222368]
+layout_mode = 0
+offset_left = 518.0
+offset_top = 452.0
+offset_right = 748.0
+offset_bottom = 531.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("3_qn5nm")
+theme_override_font_sizes/font_size = 23
+text = "Ingredients added: 0/4
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="." unique_id=1351995118]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 620.0
+offset_right = 750.0
+offset_bottom = 700.0
+theme_override_font_sizes/font_size = 22
+disabled = true
+icon = ExtResource("3_abn2u")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="FlourImage" type="TextureRect" parent="." unique_id=1012471283]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 220.0
+offset_right = 1040.0
+offset_bottom = 380.0
+mouse_filter = 2
+texture = ExtResource("3_ev7bb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MilkImage" type="TextureRect" parent="." unique_id=1704997709]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 280.0
+offset_right = 900.0
+offset_bottom = 460.0
+mouse_filter = 2
+texture = ExtResource("4_1o711")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EggImage" type="TextureRect" parent="." unique_id=1867645660]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 290.0
+offset_right = 420.0
+offset_bottom = 490.0
+mouse_filter = 2
+texture = ExtResource("5_idquc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SugarImage" type="TextureRect" parent="." unique_id=196780648]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 240.0
+offset_right = 500.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("6_jyuev")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bowl" type="TextureRect" parent="." unique_id=345090579]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 250.0
+offset_right = 720.0
+offset_bottom = 470.0
+texture = ExtResource("7_idquc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EFlour" type="TextureRect" parent="." unique_id=1115725770]
+material = SubResource("ShaderMaterial_d6ylg")
+layout_mode = 0
+offset_left = 550.0
+offset_top = 265.0
+offset_right = 690.0
+offset_bottom = 405.0
+texture = ExtResource("8_jyuev")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EMilk" type="TextureRect" parent="." unique_id=840881275]
+material = SubResource("ShaderMaterial_umpd8")
+layout_mode = 0
+offset_left = 539.0
+offset_top = 315.0
+offset_right = 699.0
+offset_bottom = 370.0
+texture = ExtResource("9_umpd8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EEgg" type="TextureRect" parent="." unique_id=399309957]
+material = SubResource("ShaderMaterial_tltkg")
+layout_mode = 0
+offset_left = 550.0
+offset_top = 277.0
+offset_right = 670.0
+offset_bottom = 417.0
+texture = ExtResource("10_tltkg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ESugar" type="TextureRect" parent="." unique_id=105042711]
+material = SubResource("ShaderMaterial_oeaum")
+layout_mode = 0
+offset_left = 570.0
+offset_top = 286.0
+offset_right = 670.0
+offset_bottom = 406.0
+texture = ExtResource("11_oeaum")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EBatter" type="TextureRect" parent="." unique_id=1953289201]
+material = SubResource("ShaderMaterial_d6ylg")
+layout_mode = 0
+offset_left = 526.0
+offset_top = 291.0
+offset_right = 713.0
+offset_bottom = 379.0
+texture = ExtResource("12_tltkg")
+expand_mode = 1
+
+[node name="MixButton" type="Button" parent="." unique_id=1616947623]
+material = SubResource("ShaderMaterial_qn5nm")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 600.0
+offset_top = 200.0
+offset_right = -560.0
+offset_bottom = -320.0
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("14_abn2u")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="WoodenLabelLeft" type="TextureRect" parent="." unique_id=1385813208]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = 45.0
+offset_right = -910.0
+offset_bottom = -609.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_hd8fv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Instructions" type="Label" parent="." unique_id=812291977]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 52.0
+offset_right = 319.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("3_qn5nm")
+theme_override_font_sizes/font_size = 18
+text = "Add the ingredients to your mixing bowl"
+vertical_alignment = 1
+
+[node name="Pointer" type="TextureRect" parent="." unique_id=1904349045]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 970.0
+offset_top = 260.0
+offset_right = -210.0
+offset_bottom = -360.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("17_hd8fv")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="ContinueButton" to="." method="_on_continue_button_pressed"]

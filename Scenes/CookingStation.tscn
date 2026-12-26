@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://dn8b8lnq1qua1"]
+
+[ext_resource type="Script" uid="uid://clw7wmh22hfbe" path="res://Scripts/cooking_station.gd" id="1_e3c22"]
+[ext_resource type="Texture2D" uid="uid://chnect4ssabdg" path="res://Assets/Background/CookingStation.png" id="2_yt4nv"]
+[ext_resource type="FontFile" uid="uid://c8rsltmj7jdq0" path="res://Fonts/puimek.ttf" id="3_g8k0y"]
+[ext_resource type="Texture2D" uid="uid://q8yyi112np4i" path="res://Assets/UI/WLabelLeftLong.png" id="4_r6jcm"]
+[ext_resource type="Texture2D" uid="uid://dgfo21sx687d1" path="res://Assets/UI/Pointer.png" id="5_ro511"]
+[ext_resource type="Texture2D" uid="uid://bav6n4cadmwfq" path="res://Assets/Cutlery/3DMaker.png" id="6_r6jcm"]
+[ext_resource type="Texture2D" uid="uid://dep01pg3go10w" path="res://Assets/UI/Finish.png" id="7_ro511"]
+
+[node name="CookingStation" type="Control" unique_id=1043163166]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e3c22")
+
+[node name="KitchenBackground" type="TextureRect" parent="." unique_id=472755408]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_yt4nv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heading" type="Label" parent="." unique_id=1214677053]
+layout_mode = 0
+offset_left = 530.0
+offset_top = -6.0
+offset_right = 780.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("3_g8k0y")
+theme_override_font_sizes/font_size = 23
+text = "COOK YOUR TAIYAKI!"
+
+[node name="Instructions" type="Label" parent="." unique_id=2020093102]
+visible = false
+layout_mode = 0
+offset_left = 440.0
+offset_top = 141.0
+offset_right = 840.0
+offset_bottom = 164.0
+text = "Time to cook your taiyaki!"
+
+[node name="StepLabel" type="Label" parent="." unique_id=2022527963]
+layout_mode = 0
+offset_left = 509.0
+offset_top = 242.0
+offset_right = 909.0
+offset_bottom = 321.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("3_g8k0y")
+theme_override_font_sizes/font_size = 23
+text = "Step 1: Turn on the heat"
+
+[node name="WoodenLabelLeft" type="TextureRect" parent="." unique_id=1588768702]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = 45.0
+offset_right = -1010.0
+offset_bottom = -609.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_r6jcm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatusLabel" type="Label" parent="." unique_id=434153808]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 52.0
+offset_right = 319.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("3_g8k0y")
+theme_override_font_sizes/font_size = 18
+text = "The mould is ready to cook!"
+vertical_alignment = 1
+
+[node name="Maker" type="TextureRect" parent="." unique_id=2002691666]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 90.0
+offset_right = 1030.0
+offset_bottom = 640.0
+texture = ExtResource("6_r6jcm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeatOnButton" type="Button" parent="." unique_id=1236056091]
+show_behind_parent = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 0
+offset_left = 790.0
+offset_top = 460.0
+offset_right = 870.0
+offset_bottom = 540.0
+icon_alignment = 1
+expand_icon = true
+
+[node name="HeatOffButton" type="Button" parent="." unique_id=603984200]
+show_behind_parent = true
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 0
+offset_left = 790.0
+offset_top = 460.0
+offset_right = 870.0
+offset_bottom = 540.0
+icon_alignment = 1
+expand_icon = true
+
+[node name="FlipButton" type="Button" parent="." unique_id=1546231347]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 610.0
+offset_top = 300.0
+offset_right = 900.0
+offset_bottom = 390.0
+disabled = true
+expand_icon = true
+
+[node name="FinishButton" type="Button" parent="." unique_id=2039504486]
+layout_mode = 0
+offset_left = 538.0
+offset_top = 575.0
+offset_right = 737.0
+offset_bottom = 639.0
+disabled = true
+flat = true
+expand_icon = true
+
+[node name="Finish" type="TextureRect" parent="." unique_id=1797630918]
+layout_mode = 0
+offset_left = 530.0
+offset_top = 580.0
+offset_right = 750.0
+offset_bottom = 643.0
+mouse_filter = 2
+texture = ExtResource("7_ro511")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pointer" type="TextureRect" parent="." unique_id=1081955620]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 845.0
+offset_top = 490.0
+offset_right = -335.0
+offset_bottom = -130.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_ro511")
+expand_mode = 1
+stretch_mode = 5

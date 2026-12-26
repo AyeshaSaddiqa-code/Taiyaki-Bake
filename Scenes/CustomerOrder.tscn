@@ -1,0 +1,219 @@
+[gd_scene format=3 uid="uid://b6ty6yfqugasv"]
+
+[ext_resource type="Script" uid="uid://bmt4iiq20q0dh" path="res://Scripts/customer_order.gd" id="1_t7iih"]
+[ext_resource type="Texture2D" uid="uid://bjs7y4dt5alj0" path="res://Assets/Background/KitchenBlur.png" id="2_x88l4"]
+[ext_resource type="Texture2D" uid="uid://cr6osajb326i6" path="res://Assets/UI/OrderBoard.png" id="3_x88l4"]
+[ext_resource type="FontFile" uid="uid://c8rsltmj7jdq0" path="res://Fonts/puimek.ttf" id="4_3se80"]
+[ext_resource type="Texture2D" uid="uid://dt1vgyi6pmxh6" path="res://Assets/UI/Customer1.png" id="5_bc18s"]
+[ext_resource type="Texture2D" uid="uid://1ncah7q8ud3w" path="res://Assets/UI/StartButton.png" id="5_c2wom"]
+[ext_resource type="Texture2D" uid="uid://dwec68sn2wxr1" path="res://Assets/UI/Customer2.png" id="6_5wcgo"]
+[ext_resource type="Texture2D" uid="uid://cn5nrb8m8edg2" path="res://Assets/UI/Customer3.png" id="7_pyorh"]
+[ext_resource type="Texture2D" uid="uid://chx773kug5l1a" path="res://Assets/UI/Customer4.png" id="8_c2wom"]
+[ext_resource type="Texture2D" uid="uid://b0mwt0m477ohw" path="res://Assets/UI/Customer5.png" id="9_6w6cq"]
+[ext_resource type="Texture2D" uid="uid://cxt822laq7j8d" path="res://Assets/UI/Customer6.png" id="10_32534"]
+[ext_resource type="Texture2D" uid="uid://dgfo21sx687d1" path="res://Assets/UI/Pointer.png" id="11_pyorh"]
+
+[node name="CustomerOrder" type="Control" unique_id=246014728]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t7iih")
+
+[node name="KitchenBackground" type="TextureRect" parent="." unique_id=2109751156]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_x88l4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OrderBoard" type="TextureRect" parent="." unique_id=1297424688]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_x88l4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OrderHeading" type="Label" parent="." unique_id=2027375885]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 110.0
+offset_right = 800.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("4_3se80")
+theme_override_font_sizes/font_size = 32
+text = "CUSTOMER ORDER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CustomerMessage" type="Label" parent="." unique_id=1260801622]
+layout_mode = 0
+offset_left = 344.0
+offset_top = 227.0
+offset_right = 936.0
+offset_bottom = 250.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("4_3se80")
+theme_override_font_sizes/font_size = 23
+text = "I would like to have something sweet today!"
+
+[node name="OrderDetails" type="Label" parent="." unique_id=1042473584]
+layout_mode = 0
+offset_left = 344.0
+offset_top = 254.0
+offset_right = 936.0
+offset_bottom = 331.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("4_3se80")
+theme_override_font_sizes/font_size = 22
+text = "1 x Classic Taiyaki
+"
+vertical_alignment = 1
+
+[node name="OrderInstructions" type="Label" parent="." unique_id=1704577033]
+layout_mode = 0
+offset_left = 344.0
+offset_top = 307.0
+offset_right = 936.0
+offset_bottom = 330.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("4_3se80")
+theme_override_font_sizes/font_size = 22
+text = "Prepare a delicious anko-filled taiyaki !"
+
+[node name="StartBakingButton" type="Button" parent="." unique_id=1270719799]
+layout_mode = 0
+offset_left = 530.0
+offset_top = 370.0
+offset_right = 780.0
+offset_bottom = 450.0
+theme_override_fonts/font = ExtResource("4_3se80")
+theme_override_font_sizes/font_size = 22
+icon = ExtResource("5_c2wom")
+flat = true
+expand_icon = true
+
+[node name="Customer1" type="TextureRect" parent="." unique_id=155670380]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = 80.0
+offset_right = -880.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_bc18s")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Customer2" type="TextureRect" parent="." unique_id=856781440]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 85.0
+offset_top = 80.0
+offset_right = -895.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_5wcgo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Customer3" type="TextureRect" parent="." unique_id=1043496414]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 90.0
+offset_top = 80.0
+offset_right = -890.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_pyorh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Customer4" type="TextureRect" parent="." unique_id=469590315]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+offset_top = 80.0
+offset_right = -905.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_c2wom")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Customer5" type="TextureRect" parent="." unique_id=1801626291]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 90.0
+offset_top = 80.0
+offset_right = -890.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_6w6cq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Customer6" type="TextureRect" parent="." unique_id=1950086781]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 110.0
+offset_top = 80.0
+offset_right = -870.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_32534")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pointer" type="TextureRect" parent="." unique_id=866186362]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 720.0
+offset_top = 420.0
+offset_right = -460.0
+offset_bottom = -200.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_pyorh")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="StartBakingButton" to="." method="_on_start_baking_button_pressed"]

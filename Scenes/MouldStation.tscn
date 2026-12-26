@@ -1,0 +1,334 @@
+[gd_scene format=3 uid="uid://vmt38dyagl0u"]
+
+[ext_resource type="Script" uid="uid://b7jx62ndfxv03" path="res://Scripts/mould_station.gd" id="1_rtnqk"]
+[ext_resource type="Texture2D" uid="uid://d8qlbnidc0vp" path="res://Assets/Background/Kitchen.png" id="2_rkyan"]
+[ext_resource type="FontFile" uid="uid://c8rsltmj7jdq0" path="res://Fonts/puimek.ttf" id="3_r147l"]
+[ext_resource type="Texture2D" uid="uid://y3f056tieo54" path="res://Assets/UI/WLabelRightLong.png" id="4_dm2qe"]
+[ext_resource type="Texture2D" uid="uid://b0jc67jkbamdq" path="res://Assets/Cutlery/Bowl.png" id="4_sg2gl"]
+[ext_resource type="Texture2D" uid="uid://3aakyixdctko" path="res://Assets/Ingredients/Anko.png" id="5_yogwu"]
+[ext_resource type="Texture2D" uid="uid://dugmtx66p14e1" path="res://Assets/Ingredients/Chocolate.png" id="6_dm2qe"]
+[ext_resource type="Texture2D" uid="uid://bhd8j3uux3q08" path="res://Assets/Ingredients/Strawberry.png" id="7_463ci"]
+[ext_resource type="Texture2D" uid="uid://t6qdoem2k4cp" path="res://Assets/Ingredients/Batter.png" id="9_463ci"]
+[ext_resource type="Texture2D" uid="uid://ws32p30uumow" path="res://Assets/Cutlery/TaiyakiMaker.png" id="10_84wmb"]
+[ext_resource type="Texture2D" uid="uid://ckue74v8op5uq" path="res://Assets/Ingredients/3DBatterBlob.png" id="11_gr07o"]
+[ext_resource type="Texture2D" uid="uid://dai336ooyu3xq" path="res://Assets/Ingredients/3DChocolateBlob.png" id="12_1v4ac"]
+[ext_resource type="Texture2D" uid="uid://k5ity8m6xw0d" path="res://Assets/Ingredients/3DStrawberryBlob.png" id="13_lq20p"]
+[ext_resource type="Texture2D" uid="uid://bfapwbys3h5xy" path="res://Assets/Ingredients/3DAnkoBlob.png" id="14_kucx6"]
+[ext_resource type="Texture2D" uid="uid://bpxfdvy1pb6qu" path="res://Assets/UI/Ready.png" id="15_1v4ac"]
+[ext_resource type="Texture2D" uid="uid://dgfo21sx687d1" path="res://Assets/UI/Pointer.png" id="16_lq20p"]
+
+[sub_resource type="Shader" id="Shader_gsiyd"]
+code = "shader_type canvas_item;
+
+uniform vec2 ingredient_position = vec2(550.0, 265.0);
+uniform vec2 ingredient_size = vec2(140.0, 140.0);
+
+// The bowl's inner opening, in the same coordinates
+uniform vec2 opening_center = vec2(619.0, 315.0);
+uniform vec2 opening_radius = vec2(92.0, 38.0);
+
+uniform float softness = 14.0;
+uniform vec3 shadow_tint : source_color = vec3(0.92, 0.86, 0.76);
+
+void fragment() {
+    vec2 p = ingredient_position + UV * ingredient_size;
+    float dx = (p.x - opening_center.x) / opening_radius.x;
+
+    // Height of the front rim at this x
+    float rim_y = opening_center.y + opening_radius.y * sqrt(max(1.0 - dx * dx, 0.0));
+
+    // Fade out as the flour approaches the front rim
+    float alpha = 1.0 - smoothstep(rim_y - softness, rim_y, p.y);
+    alpha *= step(abs(dx), 1.0);
+
+    // Slightly darken the base so it sits in the bowl
+    float shade = smoothstep(rim_y - softness * 2.5, rim_y, p.y);
+    COLOR.rgb *= mix(vec3(1.0), shadow_tint, shade);
+    COLOR.a *= alpha;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_84wmb"]
+shader = SubResource("Shader_gsiyd")
+shader_parameter/ingredient_position = Vector2(526, 291)
+shader_parameter/ingredient_size = Vector2(187, 88)
+shader_parameter/opening_center = Vector2(619, 322)
+shader_parameter/opening_radius = Vector2(92, 38)
+shader_parameter/softness = 4.0
+shader_parameter/shadow_tint = Color(1, 1, 1, 1)
+
+[node name="MouldStation" type="Control" unique_id=574961233]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rtnqk")
+
+[node name="KitchenBackground" type="TextureRect" parent="." unique_id=809820851]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_rkyan")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heading" type="Label" parent="." unique_id=1455400791]
+layout_mode = 0
+offset_left = 425.0
+offset_right = 825.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("3_r147l")
+theme_override_font_sizes/font_size = 23
+text = "PREPARE YOUR TAIYAKI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Instructions" type="Label" parent="." unique_id=1196142358]
+visible = false
+layout_mode = 0
+offset_left = 440.0
+offset_top = 141.0
+offset_right = 840.0
+offset_bottom = 164.0
+text = "Let's Assemble your taiyaki!"
+
+[node name="WoodenLabelRight" type="TextureRect" parent="." unique_id=121794767]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 950.0
+offset_top = 50.0
+offset_right = 270.0
+offset_bottom = -604.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_dm2qe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StepLabel" type="Label" parent="." unique_id=1728408561]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 450.0
+offset_right = 850.0
+offset_bottom = 500.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("3_r147l")
+theme_override_font_sizes/font_size = 23
+text = "Step 1: Pour the batter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MouldStatusLabel" type="Label" parent="." unique_id=423983707]
+layout_mode = 0
+offset_left = 970.0
+offset_top = 57.0
+offset_right = 1396.0
+offset_bottom = 107.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("3_r147l")
+theme_override_font_sizes/font_size = 18
+text = "Your mould is empty"
+vertical_alignment = 1
+
+[node name="Bowl" type="TextureRect" parent="." unique_id=1417075420]
+layout_mode = 0
+offset_left = 790.0
+offset_top = 250.0
+offset_right = 990.0
+offset_bottom = 470.0
+texture = ExtResource("4_sg2gl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PourBatterButton" type="Button" parent="." unique_id=1754218994]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 780.0
+offset_top = 280.0
+offset_right = 1000.0
+offset_bottom = 440.0
+
+[node name="AddFillingButton" type="Button" parent="." unique_id=747045013]
+visible = false
+show_behind_parent = true
+custom_minimum_size = Vector2(240, 160)
+layout_mode = 0
+offset_left = 220.0
+offset_top = 300.0
+offset_right = 460.0
+offset_bottom = 460.0
+
+[node name="CoverBatterButton" type="Button" parent="." unique_id=1866022952]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 780.0
+offset_top = 280.0
+offset_right = 1000.0
+offset_bottom = 440.0
+
+[node name="FinishButton" type="Button" parent="." unique_id=1741233064]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 535.0
+offset_top = 573.0
+offset_right = 738.0
+offset_bottom = 639.0
+flat = true
+expand_icon = true
+
+[node name="AnkoButton" type="Button" parent="." unique_id=1964740122]
+visible = false
+custom_minimum_size = Vector2(100, 55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 220.0
+offset_top = 300.0
+offset_right = -820.0
+offset_bottom = -260.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+icon = ExtResource("5_yogwu")
+flat = true
+expand_icon = true
+
+[node name="ChocolateButton" type="Button" parent="." unique_id=486689744]
+visible = false
+custom_minimum_size = Vector2(220, 55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 240.0
+offset_top = 310.0
+offset_right = -820.0
+offset_bottom = -270.0
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("6_dm2qe")
+flat = true
+expand_icon = true
+
+[node name="StrawberryButton" type="Button" parent="." unique_id=40423513]
+visible = false
+custom_minimum_size = Vector2(180, 55)
+layout_mode = 0
+offset_left = 260.0
+offset_top = 305.0
+offset_right = 460.0
+offset_bottom = 445.0
+icon = ExtResource("7_463ci")
+flat = true
+expand_icon = true
+
+[node name="EBatter" type="TextureRect" parent="." unique_id=2050488673]
+material = SubResource("ShaderMaterial_84wmb")
+layout_mode = 0
+offset_left = 797.0
+offset_top = 291.0
+offset_right = 984.0
+offset_bottom = 379.0
+mouse_filter = 2
+texture = ExtResource("9_463ci")
+expand_mode = 1
+
+[node name="Maker" type="TextureRect" parent="." unique_id=1111998938]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 210.0
+offset_right = 750.0
+offset_bottom = 460.0
+texture = ExtResource("10_84wmb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BatterBlobBase" type="TextureRect" parent="." unique_id=1026561084]
+visible = false
+layout_mode = 0
+offset_left = 460.0
+offset_top = 245.0
+offset_right = 780.0
+offset_bottom = 545.0
+texture = ExtResource("11_gr07o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ChocolateBlob" type="TextureRect" parent="." unique_id=1276047479]
+visible = false
+layout_mode = 0
+offset_left = 520.0
+offset_top = 298.0
+offset_right = 720.0
+offset_bottom = 498.0
+texture = ExtResource("12_1v4ac")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StrawberryBlob" type="TextureRect" parent="." unique_id=5994381]
+visible = false
+layout_mode = 0
+offset_left = 520.0
+offset_top = 298.0
+offset_right = 720.0
+offset_bottom = 498.0
+texture = ExtResource("13_lq20p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AnkoBlob" type="TextureRect" parent="." unique_id=156160621]
+visible = false
+layout_mode = 0
+offset_left = 520.0
+offset_top = 298.0
+offset_right = 720.0
+offset_bottom = 498.0
+texture = ExtResource("14_kucx6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BatterBlobTop" type="TextureRect" parent="." unique_id=122876117]
+visible = false
+layout_mode = 0
+offset_left = 460.0
+offset_top = 245.0
+offset_right = 780.0
+offset_bottom = 545.0
+texture = ExtResource("11_gr07o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ReadyButton" type="TextureRect" parent="." unique_id=482225937]
+layout_mode = 0
+offset_left = 530.0
+offset_top = 575.0
+offset_right = 750.0
+offset_bottom = 638.0
+mouse_filter = 2
+texture = ExtResource("15_1v4ac")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pointer" type="TextureRect" parent="." unique_id=19835819]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 940.0
+offset_top = 330.0
+offset_right = -240.0
+offset_bottom = -290.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("16_lq20p")
+expand_mode = 1
+stretch_mode = 5

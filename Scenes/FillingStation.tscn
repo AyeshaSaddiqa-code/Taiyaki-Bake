@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://st3rbn4o8sg2"]
+
+[ext_resource type="Script" uid="uid://cnujbesvkmrv1" path="res://Scripts/filling_station.gd" id="1_rxj6v"]
+[ext_resource type="Texture2D" uid="uid://d8qlbnidc0vp" path="res://Assets/Background/Kitchen.png" id="2_ut47b"]
+[ext_resource type="Texture2D" uid="uid://vn7f7ptpsebu" path="res://Assets/UI/WoodenLabelLeft.png" id="3_a3y1u"]
+[ext_resource type="Texture2D" uid="uid://3aakyixdctko" path="res://Assets/Ingredients/Anko.png" id="3_lmoxc"]
+[ext_resource type="FontFile" uid="uid://c8rsltmj7jdq0" path="res://Fonts/puimek.ttf" id="4_a3y1u"]
+[ext_resource type="Texture2D" uid="uid://y3f056tieo54" path="res://Assets/UI/WLabelRightLong.png" id="4_ej2os"]
+[ext_resource type="Texture2D" uid="uid://dugmtx66p14e1" path="res://Assets/Ingredients/Chocolate.png" id="4_x6t82"]
+[ext_resource type="Texture2D" uid="uid://bhd8j3uux3q08" path="res://Assets/Ingredients/Strawberry.png" id="5_rxnmr"]
+[ext_resource type="Texture2D" uid="uid://b6kmvsd5hac1" path="res://Assets/UI/Continue.png" id="6_x6t82"]
+[ext_resource type="Texture2D" uid="uid://bef817n8nutfp" path="res://Assets/UI/AnkoL.png" id="7_emung"]
+[ext_resource type="Texture2D" uid="uid://ca3wvv2c067k7" path="res://Assets/UI/ChocolateL.png" id="8_qqodp"]
+[ext_resource type="Texture2D" uid="uid://bx7mi5jex2xxd" path="res://Assets/UI/StrawberryL.png" id="9_oodbd"]
+
+[node name="FillingStation" type="Control" unique_id=1837861085]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rxj6v")
+
+[node name="KitchenBackground" type="TextureRect" parent="." unique_id=1410516599]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ut47b")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WoodenLabelLeft" type="TextureRect" parent="." unique_id=2068619149]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 45.0
+offset_right = -980.0
+offset_bottom = -610.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_a3y1u")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WoodenLabelRight" type="TextureRect" parent="." unique_id=1712349383]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 829.0
+offset_top = 49.0
+offset_right = 149.0
+offset_bottom = -605.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_ej2os")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FillingLabel" type="Label" parent="." unique_id=1177657100]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 250.0
+offset_right = 850.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("4_a3y1u")
+theme_override_font_sizes/font_size = 23
+text = "Filling: None Selected"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="." unique_id=1935800508]
+layout_mode = 0
+offset_left = 843.0
+offset_top = 57.0
+offset_right = 1269.0
+offset_bottom = 107.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("4_a3y1u")
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+[node name="Heading" type="Label" parent="." unique_id=2015548908]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 3.0
+offset_right = 930.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("4_a3y1u")
+theme_override_font_sizes/font_size = 23
+text = "CHOOSE THE CUSTOMER'S FAVOURITE FILLING"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Instructions" type="Label" parent="." unique_id=1432308028]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 52.0
+offset_right = 289.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("4_a3y1u")
+theme_override_font_sizes/font_size = 18
+text = "Instructions"
+vertical_alignment = 1
+
+[node name="AnkoButton" type="Button" parent="." unique_id=1172135323]
+custom_minimum_size = Vector2(100, 55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 240.0
+offset_top = 300.0
+offset_right = -800.0
+offset_bottom = -260.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+icon = ExtResource("3_lmoxc")
+flat = true
+expand_icon = true
+
+[node name="ChocolateButton" type="Button" parent="." unique_id=186615032]
+custom_minimum_size = Vector2(220, 55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 520.0
+offset_top = 310.0
+offset_right = -540.0
+offset_bottom = -270.0
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("4_x6t82")
+flat = true
+expand_icon = true
+
+[node name="StrawberryButton" type="Button" parent="." unique_id=2084755206]
+custom_minimum_size = Vector2(180, 55)
+layout_mode = 0
+offset_left = 790.0
+offset_top = 305.0
+offset_right = 990.0
+offset_bottom = 445.0
+icon = ExtResource("5_rxnmr")
+flat = true
+expand_icon = true
+
+[node name="ContinueButton" type="Button" parent="." unique_id=1160008770]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 500.0
+offset_top = 620.0
+offset_right = -530.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("6_x6t82")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="AnkoL" type="TextureRect" parent="." unique_id=1068553299]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 260.0
+offset_top = 420.0
+offset_right = -820.0
+offset_bottom = -200.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_emung")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ChocolateL" type="TextureRect" parent="." unique_id=438953095]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 530.0
+offset_top = 420.0
+offset_right = -550.0
+offset_bottom = -200.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_qqodp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StrawberryL" type="TextureRect" parent="." unique_id=1727055654]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 785.0
+offset_top = 420.0
+offset_right = -295.0
+offset_bottom = -200.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_oodbd")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="ContinueButton" to="." method="_on_continue_button_pressed"]

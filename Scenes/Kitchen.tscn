@@ -1,0 +1,338 @@
+[gd_scene format=3 uid="uid://cy8t3m0m0hmi4"]
+
+[node name="Kitchen" type="Control" unique_id=942628079]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=1638506844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9607843, 0.92156863, 0.8666667, 1)
+
+[node name="Floor" type="ColorRect" parent="." unique_id=392739245]
+layout_mode = 0
+offset_top = 500.0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.84705883, 0.7490196, 0.64705884, 1)
+
+[node name="WindowFrame" type="ColorRect" parent="." unique_id=1250212844]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 100.0
+offset_right = 590.0
+offset_bottom = 400.0
+color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+
+[node name="OutsideSky" type="ColorRect" parent="." unique_id=1231018649]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 115.0
+offset_right = 575.0
+offset_bottom = 385.0
+color = Color(0.7882353, 0.8627451, 0.79607844, 1)
+
+[node name="BackHill" type="ColorRect" parent="." unique_id=1054867377]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 295.0
+offset_right = 575.0
+offset_bottom = 385.0
+color = Color(0.6627451, 0.7411765, 0.627451, 1)
+
+[node name="FrontHill" type="ColorRect" parent="." unique_id=507425454]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 340.0
+offset_right = 575.0
+offset_bottom = 385.0
+color = Color(0.44313726, 0.5137255, 0.42745098, 1)
+
+[node name="TreeTrunk" type="ColorRect" parent="." unique_id=627660928]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 220.0
+offset_right = 223.0
+offset_bottom = 380.0
+color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+
+[node name="TreeBranchLeft" type="ColorRect" parent="." unique_id=1919498445]
+layout_mode = 0
+offset_left = 175.0
+offset_top = 255.0
+offset_right = 220.0
+offset_bottom = 263.0
+rotation = -0.5235988
+color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+
+[node name="TreeBranchRight" type="ColorRect" parent="." unique_id=1841879483]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 255.0
+offset_right = 250.0
+offset_bottom = 263.0
+rotation = 0.5235988
+color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+
+[node name="BlossomLeft" type="Polygon2D" parent="." unique_id=1045633302]
+position = Vector2(165, 195)
+color = Color(0.8745098, 0.64705884, 0.6392157, 1)
+polygon = PackedVector2Array(0, 25, 10, 5, 30, 0, 48, 12, 55, 32, 42, 50, 18, 52)
+
+[node name="BlossomTop" type="Polygon2D" parent="." unique_id=1996321048]
+position = Vector2(195, 170)
+color = Color(0.9098039, 0.72156864, 0.69803923, 1)
+polygon = PackedVector2Array(0, 25, 10, 5, 30, 0, 48, 12, 55, 32, 42, 50, 18, 52)
+
+[node name="BlossomRight" type="Polygon2D" parent="." unique_id=1744881366]
+position = Vector2(225, 195)
+color = Color(0.8745098, 0.64705884, 0.6392157, 1)
+polygon = PackedVector2Array(0, 25, 10, 5, 30, 0, 48, 12, 55, 32, 42, 50, 18, 52)
+
+[node name="TreeTrunkRight" type="ColorRect" parent="." unique_id=1346185649]
+layout_mode = 0
+offset_left = 475.0
+offset_top = 265.0
+offset_right = 489.0
+offset_bottom = 380.0
+color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+
+[node name="TreeBranchRightLeft" type="ColorRect" parent="." unique_id=1752223065]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 300.0
+offset_right = 485.0
+offset_bottom = 307.0
+rotation = -0.5235988
+color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+
+[node name="TreeBranchRightBranch" type="ColorRect" parent="." unique_id=375002718]
+layout_mode = 0
+offset_left = 465.0
+offset_top = 300.0
+offset_right = 500.0
+offset_bottom = 307.0
+rotation = 0.5235988
+color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+
+[node name="BlossomRightLeft" type="Polygon2D" parent="." unique_id=326511495]
+position = Vector2(435, 225)
+color = Color(0.8745098, 0.64705884, 0.6392157, 1)
+polygon = PackedVector2Array(0, 25, 10, 5, 30, 0, 48, 12, 55, 32, 42, 50, 18, 52)
+
+[node name="BlossomRightTop" type="Polygon2D" parent="." unique_id=902610905]
+position = Vector2(455, 205)
+color = Color(0.9098039, 0.72156864, 0.69803923, 1)
+polygon = PackedVector2Array(0, 25, 10, 5, 30, 0, 48, 12, 55, 32, 42, 50, 18, 52)
+
+[node name="BlossomRightSide" type="Polygon2D" parent="." unique_id=1221362116]
+position = Vector2(475, 225)
+color = Color(0.8745098, 0.64705884, 0.6392157, 1)
+polygon = PackedVector2Array(0, 25, 10, 5, 30, 0, 48, 12, 55, 32, 42, 50, 18, 52)
+
+[node name="CloudLeft" type="Label" parent="." unique_id=413163016]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 155.0
+offset_right = 230.0
+offset_bottom = 208.0
+theme_override_font_sizes/font_size = 38
+text = "☁"
+
+[node name="CloudRight" type="Label" parent="." unique_id=465007454]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 175.0
+offset_right = 430.0
+offset_bottom = 228.0
+theme_override_font_sizes/font_size = 30
+text = "☁"
+
+[node name="Petal1" type="ColorRect" parent="." unique_id=410205095]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 190.0
+offset_right = 310.0
+offset_bottom = 200.0
+rotation = 0.7853982
+color = Color(0.8745098, 0.64705884, 0.6392157, 1)
+
+[node name="Petal2" type="ColorRect" parent="." unique_id=805746862]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 275.0
+offset_right = 350.0
+offset_bottom = 285.0
+rotation = 0.34906584
+color = Color(0.8745098, 0.64705884, 0.6392157, 1)
+
+[node name="Petal3" type="ColorRect" parent="." unique_id=1295229465]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 235.0
+offset_right = 400.0
+offset_bottom = 245.0
+rotation = 1.0471976
+color = Color(0.8745098, 0.64705884, 0.6392157, 1)
+
+[node name="WallShelf" type="ColorRect" parent="." unique_id=511357213]
+layout_mode = 0
+offset_left = 650.0
+offset_top = 230.0
+offset_right = 900.0
+offset_bottom = 244.0
+color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+
+[node name="ShelfBracketLeft" type="ColorRect" parent="." unique_id=603969122]
+layout_mode = 0
+offset_left = 680.0
+offset_top = 244.0
+offset_right = 690.0
+offset_bottom = 274.0
+color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+
+[node name="ShelfBracketRight" type="ColorRect" parent="." unique_id=1986699553]
+layout_mode = 0
+offset_left = 860.0
+offset_top = 244.0
+offset_right = 870.0
+offset_bottom = 274.0
+color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+
+[node name="JarMatcha" type="ColorRect" parent="." unique_id=881279760]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 190.0
+offset_right = 735.0
+offset_bottom = 230.0
+color = Color(0.44313726, 0.5137255, 0.42745098, 1)
+
+[node name="JarStrawberry" type="ColorRect" parent="." unique_id=139654358]
+layout_mode = 0
+offset_left = 755.0
+offset_top = 195.0
+offset_right = 790.0
+offset_bottom = 230.0
+color = Color(0.8745098, 0.64705884, 0.6392157, 1)
+
+[node name="JarCaramel" type="ColorRect" parent="." unique_id=1351989567]
+layout_mode = 0
+offset_left = 810.0
+offset_top = 190.0
+offset_right = 845.0
+offset_bottom = 230.0
+color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+
+[node name="LidMatcha" type="ColorRect" parent="." unique_id=792193775]
+layout_mode = 0
+offset_left = 697.0
+offset_top = 183.0
+offset_right = 738.0
+offset_bottom = 190.0
+color = Color(0.84705883, 0.7490196, 0.64705884, 1)
+
+[node name="LidStrawberry" type="ColorRect" parent="." unique_id=2094978183]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 188.0
+offset_right = 793.0
+offset_bottom = 195.0
+color = Color(0.84705883, 0.7490196, 0.64705884, 1)
+
+[node name="LidCaramel" type="ColorRect" parent="." unique_id=1687551246]
+layout_mode = 0
+offset_left = 807.0
+offset_top = 183.0
+offset_right = 848.0
+offset_bottom = 190.0
+color = Color(0.84705883, 0.7490196, 0.64705884, 1)
+
+[node name="LabelMatcha" type="Label" parent="." unique_id=435996692]
+layout_mode = 0
+offset_left = 710.0
+offset_top = 203.0
+offset_right = 750.0
+offset_bottom = 226.0
+theme_override_colors/font_color = Color(0.9607843, 0.92156863, 0.8666667, 1)
+theme_override_font_sizes/font_size = 14
+text = "M"
+
+[node name="LabelStrawberry" type="Label" parent="." unique_id=1216961468]
+layout_mode = 0
+offset_left = 765.0
+offset_top = 205.0
+offset_right = 805.0
+offset_bottom = 228.0
+theme_override_colors/font_color = Color(0.9607843, 0.92156863, 0.8666667, 1)
+theme_override_font_sizes/font_size = 14
+text = "S"
+
+[node name="LabelCaramel" type="Label" parent="." unique_id=1348395419]
+layout_mode = 0
+offset_left = 820.0
+offset_top = 203.0
+offset_right = 860.0
+offset_bottom = 226.0
+theme_override_colors/font_color = Color(0.9607843, 0.92156863, 0.8666667, 1)
+theme_override_font_sizes/font_size = 14
+text = "C"
+
+[node name="WindowGlass" type="ColorRect" parent="." unique_id=1971508897]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 115.0
+offset_right = 575.0
+offset_bottom = 385.0
+color = Color(0.8627451, 0.8980392, 0.84705883, 0)
+
+[node name="WindowVertical" type="ColorRect" parent="." unique_id=1244364280]
+layout_mode = 0
+offset_left = 355.0
+offset_top = 115.0
+offset_right = 365.0
+offset_bottom = 385.0
+color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+
+[node name="WindowHorizontal" type="ColorRect" parent="." unique_id=4879047]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 245.0
+offset_right = 575.0
+offset_bottom = 255.0
+color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+
+[node name="BakerySignFrame" type="ColorRect" parent="." unique_id=354060829]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 100.0
+offset_right = 920.0
+offset_bottom = 175.0
+color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+
+[node name="BakerySignInner" type="ColorRect" parent="." unique_id=1246074800]
+layout_mode = 0
+offset_left = 708.0
+offset_top = 108.0
+offset_right = 912.0
+offset_bottom = 167.0
+color = Color(0.9607843, 0.92156863, 0.8666667, 1)
+
+[node name="BakerySignText" type="Label" parent="." unique_id=1444754491]
+layout_mode = 0
+offset_left = 708.0
+offset_top = 108.0
+offset_right = 912.0
+offset_bottom = 167.0
+theme_override_colors/font_color = Color(0.6627451, 0.43529412, 0.3137255, 1)
+theme_override_font_sizes/font_size = 24
+text = "TAIYAKI"
+horizontal_alignment = 1
+vertical_alignment = 1

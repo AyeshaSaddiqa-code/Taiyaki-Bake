@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://cmjp12ee7h437"]
+
+[ext_resource type="Script" uid="uid://y4e5iwmiv0tn" path="res://Scripts/results_screen.gd" id="1_upav3"]
+[ext_resource type="Texture2D" uid="uid://c6tbfl5hwp5qo" path="res://Assets/Background/ResultScreenBackground.png" id="2_jxlxw"]
+[ext_resource type="FontFile" uid="uid://c8rsltmj7jdq0" path="res://Fonts/puimek.ttf" id="3_gnyy0"]
+
+[node name="ResultsScreen" type="Control" unique_id=1381835705]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_upav3")
+
+[node name="KitchenBackground" type="TextureRect" parent="." unique_id=628303975]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_jxlxw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FillingLabel" type="Label" parent="." unique_id=1740860043]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 254.0
+offset_right = 840.0
+offset_bottom = 277.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("3_gnyy0")
+theme_override_font_sizes/font_size = 20
+text = "Filling: Chocolate"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RatingLabel" type="Label" parent="." unique_id=1368002633]
+layout_mode = 0
+offset_left = 438.0
+offset_top = 298.0
+offset_right = 838.0
+offset_bottom = 321.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("3_gnyy0")
+theme_override_font_sizes/font_size = 20
+text = "Rating: Excellent"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="." unique_id=2086557591]
+layout_mode = 0
+offset_left = 436.0
+offset_top = 346.0
+offset_right = 836.0
+offset_bottom = 369.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("3_gnyy0")
+theme_override_font_sizes/font_size = 20
+text = "Delicious work!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinsLabel" type="Label" parent="." unique_id=1180178299]
+layout_mode = 0
+offset_left = 436.0
+offset_top = 393.0
+offset_right = 836.0
+offset_bottom = 416.0
+theme_override_colors/font_color = Color(0.3137255, 0.25882354, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("3_gnyy0")
+theme_override_font_sizes/font_size = 20
+text = "Total Coins: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="." unique_id=1468638680]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 550.0
+offset_top = 450.0
+offset_right = 735.0
+offset_bottom = 510.0
+flat = true
+expand_icon = true

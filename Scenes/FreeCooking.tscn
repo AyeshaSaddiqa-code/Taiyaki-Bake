@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://bmeb2yt8x47bb"]
+
+[ext_resource type="Script" uid="uid://0unfnnqe7uy1" path="res://Scripts/free_cooking.gd" id="1_v15g2"]
+
+[node name="FreeCooking" type="Control" unique_id=854909864]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v15g2")
+
+[node name="Heading" type="Label" parent="." unique_id=2063899292]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 65.0
+offset_right = 840.0
+offset_bottom = 125.0
+text = "Free Cooking"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Instructions" type="Label" parent="." unique_id=147197776]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 140.0
+offset_right = 990.0
+offset_bottom = 189.0
+text = "Create your own Taiyaki!
+Choose your ingredients and fillings!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="." unique_id=563632107]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 550.0
+offset_right = 950.0
+offset_bottom = 600.0
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="." unique_id=389204399]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 600.0
+offset_right = 740.0
+offset_bottom = 665.0
+text = "Continue"
+
+[node name="BatterSection" type="Control" parent="." unique_id=948429098]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BatterHeading" type="Label" parent="BatterSection" unique_id=1621556405]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 240.0
+offset_right = 530.0
+offset_bottom = 285.0
+text = "Choose your Batter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FlourButton" type="Button" parent="BatterSection" unique_id=1267029513]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 310.0
+offset_right = 300.0
+offset_bottom = 365.0
+text = "Flour"
+
+[node name="MilkButton" type="Button" parent="BatterSection" unique_id=1988753487]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 310.0
+offset_right = 450.0
+offset_bottom = 365.0
+text = "Milk
+"
+
+[node name="EggButton" type="Button" parent="BatterSection" unique_id=1685382437]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 310.0
+offset_right = 600.0
+offset_bottom = 365.0
+text = "Egg
+"
+
+[node name="SugarButton" type="Button" parent="BatterSection" unique_id=1221620043]
+layout_mode = 0
+offset_left = 620.0
+offset_top = 310.0
+offset_right = 750.0
+offset_bottom = 365.0
+text = "Sugar"
+
+[node name="SaltButton" type="Button" parent="BatterSection" unique_id=717585773]
+layout_mode = 0
+offset_left = 770.0
+offset_top = 310.0
+offset_right = 900.0
+offset_bottom = 365.0
+text = "Salt"
+
+[node name="SelectedIngredientLabel" type="Label" parent="BatterSection" unique_id=2030023226]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 390.0
+offset_right = 900.0
+offset_bottom = 440.0
+text = "Selected Ingredients: None"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MixBatterButton" type="Button" parent="BatterSection" unique_id=295659446]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 470.0
+offset_right = 790.0
+offset_bottom = 535.0
+text = "Mix my batter!"
+
+[node name="FillingSection" type="Control" parent="." unique_id=1597911975]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="FillingHeading" type="Label" parent="FillingSection" unique_id=759210612]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 240.0
+offset_right = 880.0
+offset_bottom = 300.0
+text = "Choose your filling"
+horizontal_alignment = 1
+
+[node name="ChocolateButton" type="Button" parent="FillingSection" unique_id=674386338]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 320.0
+offset_right = 400.0
+offset_bottom = 385.0
+text = "Chocolate"
+
+[node name="StrawberryButton" type="Button" parent="FillingSection" unique_id=987450876]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 320.0
+offset_right = 590.0
+offset_bottom = 385.0
+text = "Strawberry"
+
+[node name="AnkoButton" type="Button" parent="FillingSection" unique_id=1320831951]
+layout_mode = 0
+offset_left = 630.0
+offset_top = 320.0
+offset_right = 780.0
+offset_bottom = 385.0
+text = "Anko"
+
+[node name="CustardButton" type="Button" parent="FillingSection" unique_id=1790086167]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 420.0
+offset_right = 400.0
+offset_bottom = 485.0
+text = "Custard"
+
+[node name="MatchaButton" type="Button" parent="FillingSection" unique_id=2097355250]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 420.0
+offset_right = 590.0
+offset_bottom = 485.0
+text = "Matcha"
+
+[node name="CheeseButton" type="Button" parent="FillingSection" unique_id=698765375]
+layout_mode = 0
+offset_left = 630.0
+offset_top = 420.0
+offset_right = 780.0
+offset_bottom = 485.0
+text = "Cheese"
