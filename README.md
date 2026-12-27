@@ -16,3 +16,5 @@ Each right order gets the player 10 points, while a wrong one is worth 3 points.
 Links to game: 
 https://ayeshasaddiqa-code.github.io/Taiyaki-Bake/
 https://ayeshasaddiqa-code.itch.io/taiyaki-bake
+
+*This game project does not include any use of AI. All assets were designed by a human, and all GDSCript code was written by a human
