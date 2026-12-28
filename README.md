@@ -25,4 +25,7 @@ To run Taiyaki Bake locally:
 3. Open Godot and import the project by selecting project.godot from the cloned folder
 4. Open the project and press F5 to run the game
 
+Screenshot:
+![Taiyaki Bake Main Kitchen](Screenshot_MainKitchen.png)
+
 *This game project does not include any use of AI. All assets were designed by a human, and all GDSCript code was written by a human
