@@ -17,4 +17,12 @@ Links to game:
 https://ayeshasaddiqa-code.github.io/Taiyaki-Bake/
 https://ayeshasaddiqa-code.itch.io/taiyaki-bake
 
+Setup:
+To run Taiyaki Bake locally:
+1. Clone this repository:
+   git clone https://github.com/AyeshaSaddiqa-code/Taiyaki-Bake.git
+2. Install Godot 4.7.2
+3. Open Godot and import the project by selecting project.godot from the cloned folder
+4. Open the project and press F5 to run the game
+
 *This game project does not include any use of AI. All assets were designed by a human, and all GDSCript code was written by a human
